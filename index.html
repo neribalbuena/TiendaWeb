@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vista de Producto - Tienda Web</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="card-producto">
+        <img src="https://cdn-icons-png.flaticon.com/512/415/415733.png" alt="Manzana Roja" class="imagen-producto">
+        
+        <h2>Manzana Roja</h2>
+        <div class="precio-unitario">$100 c/u</div>
+
+        <div class="campo-cantidad">
+            <label for="cantidad">Cantidad:</label>
+            <input type="number" id="cantidad" value="0" min="0" oninput="actualizarTotal()">
+        </div>
+
+        <div class="total-box">
+            Total: $<span id="monto-total">0</span> <!-- texto donde se muestra el resultado, tiene un id para que js pueda mostrar ese valor en pantalla-->
+        </div>
+
+        <button class="btn-comprar" onclick="finalizarCompra()">COMPRAR </button>
+    </div>
+
+    <script>
+        const precioUnitario = 100;
+
+        // Función para calcular el ttal = precio x cantidad
+        function actualizarTotal() {
+            let cantidad = document.getElementById("cantidad").value;
+            
+            if (cantidad < 1 || cantidad === "") {
+                cantidad = 1;
+            }
+
+            let total = precioUnitario * cantidad;
+            document.getElementById("monto-total").innerText = total;
+        }
+
+        // Función para la alerta de compra
+        function finalizarCompra() {
+            let cantidad = document.getElementById("cantidad").value;
+            let total = document.getElementById("monto-total").innerText;
+            alert(`compra realizada con exito \nLlevas ${cantidad} producto(s) por un total de $${total}.`);
+        }
+    </script>
+
+</body>
+</html>
