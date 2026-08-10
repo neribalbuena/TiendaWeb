@@ -3,51 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vista de Producto - Tienda Web</title>
+    <title>Tienda Web</title>
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
-    <div class="card-producto">
-        <img src="https://cdn-icons-png.flaticon.com/512/415/415733.png" alt="Manzana Roja" class="imagen-producto">
-        
-        <h2>Manzana Roja</h2>
-        <div class="precio-unitario">$100 c/u</div>
+    <header class="header">
+        <h1>Mi Tienda Web</h1>
+    </header>
 
-        <div class="campo-cantidad">
-            <label for="cantidad">Cantidad:</label>
-            <input type="number" id="cantidad" value="0" min="0" oninput="actualizarTotal()">
+    <main class="container">
+        <!-- Sección de Productos -->
+        <section class="productos-section">
+            <h2>Catálogo</h2>
+            <div class="grid-productos" id="gridProductos">
+                <!-- Los productos se cargan aquí mediante JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sección del Carrito de Compras -->
+        <section class="carrito-section">
+            <h2>Carrito de Compras</h2>
+            <ul id="listaCarrito">
+                <!-- Se llena dinámicamente -->
+            </ul>
+            <div class="carrito-total">
+                <h3>Total a Pagar: $<span id="totalCarrito">0</span></h3>
+            </div>
+            <button class="btn-comprar" onclick="finalizarCompra()">Finalizar Compra</button>
+            <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar Carrito</button>
+        </section>
+    </main>
+
+    <!-- Footer añadido -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Mi Tienda Web. Todos los derechos reservados.</p>
+            <p>Proyecto escolar de desarrollo web - HTML, CSS y JavaScript.</p>
         </div>
-
-        <div class="total-box">
-            Total: $<span id="monto-total">0</span> <!-- texto donde se muestra el resultado, tiene un id para que js pueda mostrar ese valor en pantalla-->
-        </div>
-
-        <button class="btn-comprar" onclick="finalizarCompra()">COMPRAR </button>
-    </div>
+    </footer>
 
     <script>
-        const precioUnitario = 100;
+        // 1. Lista de múltiples productos
+        const productos = [
+            { id: 1, nombre: "Manzana Roja", precio: 100, imagen: "https://cdn-icons-png.flaticon.com/512/415/415733.png" },
+            { id: 2, nombre: "Lápiz Escolar", precio: 25, imagen: "https://cdn-icons-png.flaticon.com/512/588/588367.png" },
+            { id: 3, nombre: "Cuaderno", precio: 150, imagen: "https://cdn-icons-png.flaticon.com/512/2910/2910791.png" }
+        ];
 
-        // Función para calcular el ttal = precio x cantidad
-        function actualizarTotal() {
-            let cantidad = document.getElementById("cantidad").value;
-            
-            if (cantidad < 1 || cantidad === "") {
-                cantidad = 1;
+        let carrito = [];
+
+        // Cargar productos en la pantalla al iniciar
+        document.addEventListener("DOMContentLoaded", () => {
+            mostrarProductos();
+            cargarCarritoStorage();
+        });
+
+        function mostrarProductos() {
+            const grid = document.getElementById("gridProductos");
+            grid.innerHTML = "";
+
+            productos.forEach(prod => {
+                const card = document.createElement("div");
+                card.classList.add("card-producto");
+                card.innerHTML = `
+                    <img src="${prod.imagen}" alt="${prod.nombre}" class="imagen-prc">
+                    <h2>${prod.nombre}</h2>
+                    <div class="precio-unitario">$${prod.precio} c/u</div>
+                    <button class="btn-comprar" onclick="agregarAlCarrito(${prod.id})">Agregar al Carrito</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 2. Funciones del Carrito y LocalStorage
+        function agregarAlCarrito(id) {
+            const productoEncontrado = productos.find(p => p.id === id);
+            const index = carrito.findIndex(item => item.id === id);
+
+            if (index !== -1) {
+                carrito[index].cantidad += 1;
+            } else {
+                carrito.push({
+                    id: productoEncontrado.id,
+                    nombre: productoEncontrado.nombre,
+                    precio: productoEncontrado.precio,
+                    cantidad: 1
+                });
             }
 
-            let total = precioUnitario * cantidad;
-            document.getElementById("monto-total").innerText = total;
+            guardarYActualizar();
         }
 
-        // Función para la alerta de compra
+        function cambiarCantidad(id, cambio) {
+            const index = carrito.findIndex(item => item.id === id);
+            if (index !== -1) {
+                carrito[index].cantidad += cambio;
+                if (carrito[index].cantidad <= 0) {
+                    carrito.splice(index, 1);
+                }
+            }
+            guardarYActualizar();
+        }
+
+        function guardarYActualizar() {
+            localStorage.setItem("carritoWeb", JSON.stringify(carrito));
+            actualizarCarritoUI();
+        }
+
+        function cargarCarritoStorage() {
+            const guardado = localStorage.getItem("carritoWeb");
+            if (guardado) {
+                carrito = JSON.parse(guardado);
+            }
+            actualizarCarritoUI();
+        }
+
+        function actualizarCarritoUI() {
+            const lista = document.getElementById("listaCarrito");
+            const spanTotal = document.getElementById("totalCarrito");
+            lista.innerHTML = "";
+            let totalGeneral = 0;
+
+            if (carrito.length === 0) {
+                lista.innerHTML = "<li>El carrito está vacío.</li>";
+                spanTotal.textContent = "0";
+                return;
+            }
+
+            carrito.forEach(item => {
+                let subtotal = item.precio * item.cantidad;
+                totalGeneral += subtotal;
+
+                const li = document.createElement("li");
+                li.classList.add("item-carrito");
+                li.innerHTML = `
+                    <span>${item.nombre} x${item.cantidad}</span>
+                    <span>$${subtotal}</span>
+                    <div>
+                        <button onclick="cambiarCantidad(${item.id}, 1)">+</button>
+                        <button onclick="cambiarCantidad(${item.id}, -1)">-</button>
+                    </div>
+                `;
+                lista.appendChild(li);
+            });
+
+            spanTotal.textContent = totalGeneral;
+        }
+
+        function vaciarCarrito() {
+            carrito = [];
+            guardarYActualizar();
+        }
+
         function finalizarCompra() {
-            let cantidad = document.getElementById("cantidad").value;
-            let total = document.getElementById("monto-total").innerText;
-            alert(`compra realizada con exito \nLlevas ${cantidad} producto(s) por un total de $${total}.`);
+            if (carrito.length === 0) {
+                alert("El carrito está vacío.");
+                return;
+            }
+            alert("¡Compra realizada con éxito! Gracias por tu compra.");
+            vaciarCarrito();
         }
     </script>
-
 </body>
 </html>
