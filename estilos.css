@@ -1,89 +1,192 @@
-/* Estilos generales */
+/* Estilos generales corregidos para permitir scroll y mostrar todo */
 body {
     font-family: Arial, sans-serif;
     background-color: #0f172a;
     color: #ffffff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
     margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-/* Tarjeta principal del producto */
+/* Encabezado */
+.header {
+    background-color: #1e293b;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #334155;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #3b82f6;
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cuadrícula de productos */
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* Tarjeta individual del producto */
 .card-producto {
     background-color: #1e293b;
     border-radius: 12px;
-    padding: 25px;
-    width: 300px;
+    padding: 20px;
     text-align: center;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
     border: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 /* Imagen del producto */
 .imagen-producto {
-    width: 100px;
-    height: 100px;
+    width: 80px;
+    height: 80px;
     object-fit: contain;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 /* Nombre del producto */
-h2 {
+.card-producto h2 {
     margin: 10px 0 5px 0;
-    font-size: 22px;
+    font-size: 18px;
 }
 
 /* Precio unitario */
 .precio-unitario {
     color: #3b82f6;
-    font-size: 20px;
+    font-size: 16px;
     font-weight: bold;
     margin-bottom: 15px;
 }
 
-/* Selector de cantidad */
-.campo-cantidad {
+/* Sección del Carrito */
+.carrito-section {
+    background-color: #1e293b;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #334155;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.carrito-section h2 {
+    margin-top: 0;
+    font-size: 20px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 10px;
+}
+
+#listaCarrito {
+    list-style: none;
+    padding: 0;
     margin: 15px 0;
+}
+
+.item-carrito {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    gap: 10px;
-}
-
-input[type="number"] {
-    width: 60px;
-    padding: 8px;
-    font-size: 16px;
-    border-radius: 6px;
-    border: 1px solid #475569;
     background-color: #0f172a;
-    color: white;
-    text-align: center;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    border: 1px solid #334155;
+    font-size: 14px;
 }
 
-/* Recadro del Total */
+.carrito-botones {
+    display: flex;
+    gap: 5px;
+}
+
+.carrito-botones button {
+    background-color: #334155;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.carrito-botones button:hover {
+    background-color: #475569;
+}
+
+/* Recuadro del Total */
 .total-box {
     font-size: 18px;
     margin: 15px 0;
     font-weight: bold;
+    text-align: right;
 }
 
-/* Botón comprar */
+/* Botones de acción */
 .btn-comprar {
     background-color: #2563eb;
     color: white;
     border: none;
-    padding: 12px 20px;
-    font-size: 16px;
+    padding: 10px 15px;
+    font-size: 15px;
     font-weight: bold;
     border-radius: 8px;
     cursor: pointer;
     width: 100%;
     transition: 0.2s;
+    margin-top: 5px;
 }
 
 .btn-comprar:hover {
     background-color: #1d4ed8;
+}
+
+.btn-vaciar {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: 0.2s;
+}
+
+.btn-vaciar:hover {
+    background-color: #b91c1c;
+}
+
+/* Footer */
+footer {
+    background-color: #1e293b;
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid #334155;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+footer p {
+    margin: 5px 0;
 }
