@@ -1,4 +1,4 @@
-/* Estilos generales corregidos para permitir scroll y mostrar todo */
+/* Estilos generales */
 body {
     font-family: Arial, sans-serif;
     background-color: #0f172a;
@@ -189,4 +189,40 @@ footer {
 
 footer p {
     margin: 5px 0;
+}
+
+/* ==========================================
+   MEDIA QUERY PARA CELULARES (Pantallas < 768px)
+   ========================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 10px;
+        margin: 10px auto;
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .grid-productos {
+        grid-template-columns: 1fr; /* Una sola columna para que las tarjetas ocupen el ancho del celu */
+    }
+
+    .card-producto {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .item-carrito {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .carrito-botones {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+    }
 }
