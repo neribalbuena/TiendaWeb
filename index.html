@@ -15,9 +15,9 @@
     <main class="container">
         <!-- Sección de Productos -->
         <section class="productos-section">
-            <h2>Catálogo</h2>
+            <h2>Catálogo de Productos</h2>
             <div class="grid-productos" id="gridProductos">
-                <!-- Los productos se cargan aquí mediante JavaScript -->
+                <!-- Se llena mediante JavaScript -->
             </div>
         </section>
 
@@ -25,35 +25,35 @@
         <section class="carrito-section">
             <h2>Carrito de Compras</h2>
             <ul id="listaCarrito">
-                <!-- Se llena dinámicamente -->
+                <!-- Se llena mediante JavaScript -->
             </ul>
-            <div class="carrito-total">
-                <h3>Total a Pagar: $<span id="totalCarrito">0</span></h3>
+            <div class="total-box">
+                Total a Pagar: $<span id="totalCarrito">0</span>
             </div>
             <button class="btn-comprar" onclick="finalizarCompra()">Finalizar Compra</button>
             <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar Carrito</button>
         </section>
     </main>
 
-    <!-- Footer añadido -->
+    <!-- Footer -->
     <footer>
         <div class="footer-content">
             <p>&copy; 2026 Mi Tienda Web. Todos los derechos reservados.</p>
-            <p>Proyecto escolar de desarrollo web - HTML, CSS y JavaScript.</p>
+            <p>Proyecto escolar - HTML, CSS y JavaScript.</p>
         </div>
     </footer>
 
     <script>
-        // 1. Lista de múltiples productos
+        // Lista de productos
         const productos = [
             { id: 1, nombre: "Manzana Roja", precio: 100, imagen: "https://cdn-icons-png.flaticon.com/512/415/415733.png" },
             { id: 2, nombre: "Lápiz Escolar", precio: 25, imagen: "https://cdn-icons-png.flaticon.com/512/588/588367.png" },
-            { id: 3, nombre: "Cuaderno", precio: 150, imagen: "https://cdn-icons-png.flaticon.com/512/2910/2910791.png" }
+            { id: 3, nombre: "Cuaderno", precio: 150, imagen: "https://cdn-icons-png.flaticon.com/512/2910/2910791.png" },
+            { id: 4, nombre: "Zapatillas", precio: 500, imagen: "https://cdn-icons-png.flaticon.com/512/2589/2589903.png" }
         ];
 
         let carrito = [];
 
-        // Cargar productos en la pantalla al iniciar
         document.addEventListener("DOMContentLoaded", () => {
             mostrarProductos();
             cargarCarritoStorage();
@@ -67,7 +67,7 @@
                 const card = document.createElement("div");
                 card.classList.add("card-producto");
                 card.innerHTML = `
-                    <img src="${prod.imagen}" alt="${prod.nombre}" class="imagen-prc">
+                    <img src="${prod.imagen}" alt="${prod.nombre}" class="imagen-producto">
                     <h2>${prod.nombre}</h2>
                     <div class="precio-unitario">$${prod.precio} c/u</div>
                     <button class="btn-comprar" onclick="agregarAlCarrito(${prod.id})">Agregar al Carrito</button>
@@ -76,7 +76,6 @@
             });
         }
 
-        // 2. Funciones del Carrito y LocalStorage
         function agregarAlCarrito(id) {
             const productoEncontrado = productos.find(p => p.id === id);
             const index = carrito.findIndex(item => item.id === id);
@@ -126,7 +125,7 @@
             let totalGeneral = 0;
 
             if (carrito.length === 0) {
-                lista.innerHTML = "<li>El carrito está vacío.</li>";
+                lista.innerHTML = "<p style='text-align: center; color: #94a3b8;'>El carrito está vacío.</p>";
                 spanTotal.textContent = "0";
                 return;
             }
@@ -138,9 +137,8 @@
                 const li = document.createElement("li");
                 li.classList.add("item-carrito");
                 li.innerHTML = `
-                    <span>${item.nombre} x${item.cantidad}</span>
-                    <span>$${subtotal}</span>
-                    <div>
+                    <span><strong>${item.nombre}</strong> (x${item.cantidad}) - $${subtotal}</span>
+                    <div class="carrito-botones">
                         <button onclick="cambiarCantidad(${item.id}, 1)">+</button>
                         <button onclick="cambiarCantidad(${item.id}, -1)">-</button>
                     </div>
@@ -161,7 +159,7 @@
                 alert("El carrito está vacío.");
                 return;
             }
-            alert("¡Compra realizada con éxito! Gracias por tu compra.");
+            alert("¡Compra realizada con éxito!");
             vaciarCarrito();
         }
     </script>
