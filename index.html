@@ -8,34 +8,38 @@
 </head>
 <body>
 
+    <!-- Encabezado principal de la página -->
     <header class="header">
         <h1>Mi Tienda Web</h1>
     </header>
 
     <main class="container">
-        <!-- Sección de Productos -->
+        <!-- Acá se muestran todos los productos disponibles -->
         <section class="productos-section">
             <h2>Catálogo de Productos</h2>
             <div class="grid-productos" id="gridProductos">
-                <!-- Se llena mediante JavaScript -->
+                <!-- Los productos se agregan desde JavaScript -->
             </div>
         </section>
 
-        <!-- Sección del Carrito de Compras -->
+        <!-- Esta parte muestra los productos que vamos agregando al carrito -->
         <section class="carrito-section">
             <h2>Carrito de Compras</h2>
             <ul id="listaCarrito">
                 <!-- Se llena mediante JavaScript -->
             </ul>
+
+            <!-- Muestra el precio total de todos los productos -->
             <div class="total-box">
                 Total a Pagar: $<span id="totalCarrito">0</span>
             </div>
+
             <button class="btn-comprar" onclick="finalizarCompra()">Finalizar Compra</button>
             <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar Carrito</button>
         </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Pie de página con los datos de contacto -->
     <footer>
         <div class="footer-content">
             <p>contacto: 2223 462676. 2026 E.E.S.T N 1, Brandsen.</p>
@@ -44,7 +48,7 @@
     </footer>
 
     <script>
-        // Lista de productos
+        // Lista donde guardamos los productos que aparecen en la tienda
         const productos = [
             { id: 1, nombre: "Manzana Roja", precio: 100, imagen: "https://cdn-icons-png.flaticon.com/512/415/415733.png" },
             { id: 2, nombre: "Lápiz Escolar", precio: 25, imagen: "https://cdn-icons-png.flaticon.com/512/588/588367.png" },
@@ -52,37 +56,50 @@
             { id: 4, nombre: "Zapatillas", precio: 500, imagen: "https://cdn-icons-png.flaticon.com/512/2589/2589903.png" }
         ];
 
+        // Al principio el carrito empieza vacío
         let carrito = [];
 
+        // Esperamos a que termine de cargar la página para mostrar los productos y el carrito guardado
         document.addEventListener("DOMContentLoaded", () => {
             mostrarProductos();
             cargarCarritoStorage();
         });
 
+        // Esta función se encarga de mostrar las tarjetas de los productos
         function mostrarProductos() {
             const grid = document.getElementById("gridProductos");
             grid.innerHTML = "";
 
+            // Recorremos todos los productos y creamos una tarjeta para cada uno
             productos.forEach(prod => {
                 const card = document.createElement("div");
                 card.classList.add("card-producto");
+
                 card.innerHTML = `
                     <img src="${prod.imagen}" alt="${prod.nombre}" class="imagen-producto">
                     <h2>${prod.nombre}</h2>
                     <div class="precio-unitario">$${prod.precio} c/u</div>
                     <button class="btn-comprar" onclick="agregarAlCarrito(${prod.id})">Agregar al Carrito</button>
                 `;
+
+                // Agregamos la tarjeta al contenedor de productos
                 grid.appendChild(card);
             });
         }
 
+        // Agrega un producto al carrito cuando apretamos el boton
         function agregarAlCarrito(id) {
+            // Buscamos el producto que corresponde al id recibido
             const productoEncontrado = productos.find(p => p.id === id);
+
+            // Nos fijamos si ese producto ya estaba en el carrito
             const index = carrito.findIndex(item => item.id === id);
 
             if (index !== -1) {
+                // Si ya estaba solamente aumentamos la cantidad
                 carrito[index].cantidad += 1;
             } else {
+                // Si no estaba lo agregamos como un nuevo producto
                 carrito.push({
                     id: productoEncontrado.id,
                     nombre: productoEncontrado.nombre,
@@ -91,51 +108,69 @@
                 });
             }
 
+            // Guardamos los cambios y actualizamos lo que se ve en pantalla
             guardarYActualizar();
         }
 
+        // Sirve para aumentar o disminuir la cantidad de un producto
         function cambiarCantidad(id, cambio) {
             const index = carrito.findIndex(item => item.id === id);
+
             if (index !== -1) {
                 carrito[index].cantidad += cambio;
+
+                // Si la cantidad llega a cero sacamos el producto del carrito
                 if (carrito[index].cantidad <= 0) {
                     carrito.splice(index, 1);
                 }
             }
+
             guardarYActualizar();
         }
 
+        // Guarda el carrito en el navegador y actualiza la pantalla
         function guardarYActualizar() {
             localStorage.setItem("carritoWeb", JSON.stringify(carrito));
             actualizarCarritoUI();
         }
 
+        // Busca si había un carrito guardado anteriormente
         function cargarCarritoStorage() {
             const guardado = localStorage.getItem("carritoWeb");
+
             if (guardado) {
+                // Convertimos lo que estaba guardado en un array otra vez
                 carrito = JSON.parse(guardado);
             }
+
             actualizarCarritoUI();
         }
 
+        // Actualiza la parte visual del carrito
         function actualizarCarritoUI() {
             const lista = document.getElementById("listaCarrito");
             const spanTotal = document.getElementById("totalCarrito");
+
+            // Limpiamos la lista antes de volver a mostrarla
             lista.innerHTML = "";
             let totalGeneral = 0;
 
+            // Si no hay productos mostramos un mensaje
             if (carrito.length === 0) {
                 lista.innerHTML = "<p style='text-align: center; color: #94a3b8;'>El carrito está vacío.</p>";
                 spanTotal.textContent = "0";
                 return;
             }
 
+            // Recorremos los productos del carrito para mostrarlos
             carrito.forEach(item => {
+                // Calculamos cuánto sale ese producto según la cantidad
                 let subtotal = item.precio * item.cantidad;
                 totalGeneral += subtotal;
 
                 const li = document.createElement("li");
                 li.classList.add("item-carrito");
+
                 li.innerHTML = `
                     <span><strong>${item.nombre}</strong> (x${item.cantidad}) - $${subtotal}</span>
                     <div class="carrito-botones">
@@ -143,23 +178,32 @@
                         <button onclick="cambiarCantidad(${item.id}, -1)">-</button>
                     </div>
                 `;
+
                 lista.appendChild(li);
             });
 
+            // Mostramos el total final de todos los productos
             spanTotal.textContent = totalGeneral;
         }
 
+        // Vacía completamente el carrito
         function vaciarCarrito() {
             carrito = [];
             guardarYActualizar();
         }
 
+        // Se ejecuta cuando el usuario quiere terminar la compra
         function finalizarCompra() {
+            // Primero comprobamos que haya algo en el carrito
             if (carrito.length === 0) {
                 alert("El carrito está vacío.");
                 return;
             }
+
+            // Mostramos un mensaje confirmando la compra
             alert("¡Compra realizada con éxito!");
+
+            // Después de comprar dejamos el carrito vacío
             vaciarCarrito();
         }
     </script>
