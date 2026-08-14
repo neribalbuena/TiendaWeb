@@ -1,4 +1,4 @@
-Tienda Web
+Tienda Web- Balbuena y Barrientos
 
 Este proyecto es una tienda web hecha con html, CSS y Javascript
 
@@ -24,7 +24,7 @@ Tecnologías
 Archivos
 
 - "index.html" es la página principal (ahí integré tanto JS como la estructura de la página)
-- "estilos.css" son los estilos de la página
+- "estilos.css" donde están los estilos de la página
 
 Este es el link para acceder a la página mediante internet:
 
